@@ -1,0 +1,55 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Товары - QuickShop{% endblock %}
+
+{% block content %}
+<div class="products-header">
+    <h1>Наши товары</h1>
+
+    <div class="search-filters">
+        <form method="get" class="search-form">
+            <input type="text" name="search" placeholder="Поиск товаров..." value="{{ request.GET.search }}">
+            <button type="submit">Найти</button>
+        </form>
+
+        <div class="filters">
+            <select id="category-filter" onchange="window.location.href='?category='+this.value">
+                <option value="">Все категории</option>
+                {% for category in categories %}
+                <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select id="price-sort" onchange="window.location.href='?sort='+this.value">
+                <option value="">Сортировка по цене</option>
+                <option value="asc" {% if request.GET.sort == 'asc' %}selected{% endif %}>От дешевых к дорогим</option>
+                <option value="desc" {% if request.GET.sort == 'desc' %}selected{% endif %}>От дорогих к дешевым</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+{% if products %}
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description|truncatechars:100 }}</p>
+        <p class="price">{{ product.price }} ₽</p>
+        <div class="product-actions">
+            <a href="{% url 'product_detail' product.slug %}" class="btn">Подробнее</a>
+            <button class="btn add-to-cart" data-product-id="{{ product.id }}">В корзину</button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-products">
+    <p>Товары не найдены</p>
+    <a href="{% url 'products' %}" class="btn">Сбросить фильтры</a>
+</div>
+{% endif %}
+{% endblock %}

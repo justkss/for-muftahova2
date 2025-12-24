@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Корзина - QuickShop{% endblock %}
+
+{% block content %}
+<h1>Ваша корзина</h1>
+
+{% if cart.items.all %}
+    <div class="cart-items">
+        {% for item in cart.items.all %}
+        <div class="cart-item">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            <div class="item-info">
+                <h3><a href="{% url 'product_detail' item.product.slug %}">{{ item.product.name }}</a></h3>
+                <p>Цена: {{ item.product.price }} ₽</p>
+                <form method="post" action="{% url 'update_cart_item' item.id %}" class="quantity-form">
+                    {% csrf_token %}
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn minus">-</button>
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}">
+                        <button type="button" class="quantity-btn plus">+</button>
+                    </div>
+                    <button type="submit" class="btn btn-small">Обновить</button>
+                </form>
+                <p>Итого: <strong>{{ item.get_total_price }} ₽</strong></p>
+            </div>
+            <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger">Удалить</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+        <h2>Итого: {{ cart.get_total_price }} ₽</h2>
+        <div class="cart-actions">
+            <a href="{% url 'products' %}" class="btn">Продолжить покупки</a>
+            <a href="{% url 'checkout' %}" class="btn btn-primary">Оформить заказ</a>
+        </div>
+    </div>
+{% else %}
+    <div class="empty-cart">
+        <p>Ваша корзина пуста</p>
+        <a href="{% url 'products' %}" class="btn btn-primary">Начать покупки</a>
+    </div>
+{% endif %}
+{% endblock %}

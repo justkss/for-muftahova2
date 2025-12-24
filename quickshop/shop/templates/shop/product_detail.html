@@ -1,0 +1,58 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} - QuickShop{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-images">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="main-image">
+    </div>
+
+    <div class="product-info">
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ product.price }} ₽</p>
+
+        <div class="product-meta">
+            <p><strong>Категория:</strong> {{ product.category.name }}</p>
+            <p><strong>На складе:</strong> {{ product.stock }} шт.</p>
+        </div>
+
+        <div class="product-description">
+            <h3>Описание</h3>
+            <p>{{ product.description }}</p>
+        </div>
+
+        <div class="product-actions">
+            <div class="quantity-selector">
+                <button class="quantity-btn minus">-</button>
+                <input type="number" id="quantity" value="1" min="1" max="{{ product.stock }}">
+                <button class="quantity-btn plus">+</button>
+            </div>
+
+            <button class="btn add-to-cart" data-product-id="{{ product.id }}">
+                Добавить в корзину
+            </button>
+
+            <a href="{% url 'checkout' %}" class="btn buy-now" data-product-id="{{ product.id }}">
+                Купить сейчас
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if related_products %}
+<div class="related-products">
+    <h2>Похожие товары</h2>
+    <div class="products-grid">
+        {% for related_product in related_products %}
+        <div class="product-card">
+            <img src="{{ related_product.image.url }}" alt="{{ related_product.name }}">
+            <h3>{{ related_product.name }}</h3>
+            <p class="price">{{ related_product.price }} ₽</p>
+            <a href="{% url 'product_detail' related_product.slug %}" class="btn">Подробнее</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

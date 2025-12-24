@@ -1,0 +1,41 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Главная - QuickShop{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Добро пожаловать в QuickShop!</h1>
+    <p>Лучшие товары по выгодным ценам</p>
+    <a href="{% url 'products' %}" class="btn btn-primary">Начать покупки</a>
+</div>
+
+<div class="features">
+    <div class="feature">
+        <h3>🚚 Быстрая доставка</h3>
+        <p>Доставка по всей России за 1-3 дня</p>
+    </div>
+    <div class="feature">
+        <h3>💰 Гарантия низкой цены</h3>
+        <p>Нашли дешевле? Вернем разницу!</p>
+    </div>
+    <div class="feature">
+        <h3>🛡️ Гарантия качества</h3>
+        <p>Все товары проходят проверку</p>
+    </div>
+</div>
+
+<div class="featured-products">
+    <h2>Популярные товары</h2>
+    <div class="products-grid">
+        {% for product in featured_products %}
+        <div class="product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p class="price">{{ product.price }} ₽</p>
+            <a href="{% url 'product_detail' product.slug %}" class="btn">Подробнее</a>
+            <button class="btn add-to-cart" data-product-id="{{ product.id }}">В корзину</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

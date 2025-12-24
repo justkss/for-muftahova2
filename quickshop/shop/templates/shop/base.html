@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShop - {% block title %}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+</head>
+<body>
+    <!-- Навигация 1: Основное меню -->
+    <nav class="navbar navbar-main">
+        <div class="container">
+            <a href="{% url 'home' %}" class="logo">QuickShop</a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'products' %}">Товары</a>
+                <a href="{% url 'cart' %}">Корзина</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Навигация 2: Категории -->
+    <nav class="navbar navbar-categories">
+        <div class="container">
+            <div class="categories">
+                <a href="{% url 'products' %}">Все товары</a>
+                {% for category in categories %}
+                <a href="{% url 'products' %}?category={{ category.slug }}">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Навигация 3: Пользовательская -->
+    <nav class="navbar navbar-user">
+        <div class="container">
+            <div class="user-menu">
+                {% if user.is_authenticated %}
+                    <span>Привет, {{ user.username }}!</span>
+                    <a href="{% url 'profile' %}">Профиль</a>
+                    {% if user.is_staff %}
+                        <a href="/admin/">Админ-панель</a>
+                    {% endif %}
+                    <a href="{% url 'logout' %}">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Войти</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 QuickShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'shop/js/main.js' %}"></script>
+</body>
+</html>

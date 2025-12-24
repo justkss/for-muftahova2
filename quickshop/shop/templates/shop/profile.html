@@ -1,0 +1,55 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Профиль - QuickShop{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-sidebar">
+        <h2>Привет, {{ user.username }}!</h2>
+        <div class="user-info">
+            <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'logout' %}" class="btn btn-danger">Выйти</a>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <h2>История заказов</h2>
+
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <h3>Заказ #{{ order.id }}</h3>
+                    <span class="order-status {{ order.status }}">{{ order.get_status_display }}</span>
+                </div>
+
+                <div class="order-details">
+                    <p><strong>Дата:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                    <p><strong>Адрес доставки:</strong> {{ order.city }}, {{ order.address }}</p>
+                    <p><strong>Итого:</strong> {{ order.get_total_cost }} ₽</p>
+                </div>
+
+                <div class="order-items">
+                    <h4>Товары:</h4>
+                    <ul>
+                        {% for item in order.items.all %}
+                        <li>{{ item.product.name }} x {{ item.quantity }} - {{ item.get_cost }} ₽</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-orders">
+                <p>У вас еще нет заказов</p>
+                <a href="{% url 'products' %}" class="btn btn-primary">Начать покупки</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
